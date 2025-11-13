@@ -34,3 +34,25 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Development Scripts
+
+```bash
+npm run lint      # ESLint check
+npm run format    # Prettier formatting
+npx prisma studio # Inspect the database (requires DATABASE_URL)
+```
+
+## Database
+
+Run migrations after editing `prisma/schema.prisma`:
+
+```bash
+npx prisma migrate dev --name descriptive-change
+npx prisma generate
+```
+
+## Clerk
+
+Set `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY` in `.env.local`. Auth routes live in `src/app/(auth)` and dashboard pages in `src/app/(dashboard)`.
+

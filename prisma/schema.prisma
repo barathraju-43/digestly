@@ -1,0 +1,48 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model ContentItem {
+  id          String    @id @default(uuid())
+  userId      String
+  url         String
+  title       String?
+  contentType String?   @default("article")
+  rawContent  String?
+  summary     String?
+  keyPoints   Json?
+  status      String    @default("pending")
+  source      String?   @default("email")
+  createdAt   DateTime  @default(now())
+  processedAt DateTime?
+
+  @@unique([userId, url])
+  @@index([userId, status])
+  @@index([userId, createdAt])
+}
+
+model Digest {
+  id          String    @id @default(uuid())
+  userId      String
+  digestDate  DateTime
+  items       Json
+  htmlContent String?
+  sentAt      DateTime?
+  createdAt   DateTime  @default(now())
+}
+
+model UserSetting {
+  userId            String   @id
+  digestTime        String?  @default("18:00")
+  timezone          String?  @default("UTC")
+  maxItemsPerDigest Int      @default(10)
+  emailEnabled      Boolean  @default(true)
+  forwardingHandle  String?  @unique
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
