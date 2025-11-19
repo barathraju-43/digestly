@@ -10,6 +10,7 @@ type DashboardLayoutProps = {
 
 const navItems = [
   { href: '/dashboard', label: 'Dashboard' },
+  { href: '/digests', label: 'Past Digests' },
   { href: '/settings', label: 'Settings' }
 ]
 

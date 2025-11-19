@@ -30,7 +30,7 @@ const badgeVariantMap: Record<
 
 export function ContentCard({ item, onDelete }: ContentCardProps) {
   return (
-    <Card className="w-full">
+    <Card className="w-full border-slate-800/50 bg-slate-900/40 backdrop-blur transition-all hover:bg-slate-900/60 hover:shadow-lg hover:shadow-sky-900/10">
       <CardHeader>
         <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
           <div className="space-y-1">

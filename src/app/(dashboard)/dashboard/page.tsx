@@ -2,6 +2,7 @@ import { redirect } from 'next/navigation'
 import { currentUser } from '@clerk/nextjs/server'
 
 import { AccountActions } from '@/components/account-actions'
+import { GenerateDigestButton } from '@/components/generate-digest-button'
 import { DashboardContent } from '@/components/dashboard-content'
 import { ForwardingInboxCard } from '@/components/forwarding-inbox-card'
 import { prisma } from '@/lib/db'
@@ -35,25 +36,28 @@ export default async function DashboardPage() {
 
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-6 py-12 md:px-10">
-      <header className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
-        <div className="space-y-3">
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-slate-500">
+      <header className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
+        <div className="space-y-3 lg:max-w-2xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-sky-400">
             Daily Digest AI
           </p>
           <div className="space-y-2">
-            <h1 className="text-3xl font-semibold text-slate-50">
+            <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">
               Welcome back{user.firstName ? `, ${user.firstName}` : ''}.
             </h1>
-            <p className="text-sm text-slate-300">
+            <p className="text-base text-slate-400">
               Forward links to your unique inbox{' '}
-              <code className="rounded border border-slate-700 bg-slate-900/70 px-2 py-1 text-xs text-slate-200">
+              <code className="rounded border border-sky-500/20 bg-sky-500/10 px-2 py-1 text-sm text-sky-300">
                 {forwardingEmail}
               </code>{' '}
               and we&rsquo;ll process them automatically before your next digest.
             </p>
           </div>
         </div>
-        <AccountActions />
+        <div className="flex flex-shrink-0 items-center gap-3">
+          <GenerateDigestButton />
+          <AccountActions />
+        </div>
       </header>
 
       <ForwardingInboxCard email={forwardingEmail} handle={forwardingLocalPart} />
